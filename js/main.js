@@ -45,6 +45,39 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+  // Galerie vidéo : lecture uniquement quand la vidéo est visible (économise data et batterie)
+  const showcaseVideos = document.querySelectorAll('.video-card video');
+  if (showcaseVideos.length) {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const userPaused = new WeakSet();
+    const label = key => (translations[currentLang] && translations[currentLang][key]) || '';
+    const setState = (video, playing) => {
+      const btn = video.closest('.video-frame').querySelector('.video-toggle');
+      if (!btn) return;
+      btn.classList.toggle('is-paused', !playing);
+      btn.setAttribute('aria-label', label(playing ? 'vid_pause' : 'vid_play') || btn.getAttribute('aria-label'));
+    };
+    const tryPlay = video => { const p = video.play(); if (p && p.catch) p.catch(() => setState(video, false)); };
+    const videoObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) { if (!reduceMotion && !userPaused.has(video)) tryPlay(video); }
+        else video.pause();
+      });
+    }, { threshold: 0.35 });
+    showcaseVideos.forEach(video => {
+      video.muted = true;
+      video.addEventListener('play', () => setState(video, true));
+      video.addEventListener('pause', () => setState(video, false));
+      video.closest('.video-frame').addEventListener('click', () => {
+        if (video.paused) { userPaused.delete(video); tryPlay(video); } else { userPaused.add(video); video.pause(); }
+      });
+      setState(video, false);
+      videoObserver.observe(video);
+    });
+    document.querySelectorAll('.lang-switch button').forEach(btn => btn.addEventListener('click', () => showcaseVideos.forEach(v => setState(v, !v.paused))));
+  }
+
   // FAQ
   document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {

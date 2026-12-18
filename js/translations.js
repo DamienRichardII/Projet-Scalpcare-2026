@@ -23,6 +23,7 @@ const translations = {
     about_name:"ScalpCare SMP", about_role:"Praticien certifié — Paris & Barcelona",
 
     svc_label:"Notre offre", svc_title:`<span class="title-bold">Des solutions sur mesure</span>`, svc_subtitle:"Découvrez nos prestations de micropigmentation capillaire, adaptées à chaque situation.",
+    vid_label:"Résultats en vidéo", vid_1_cap:"Avant / Après", vid_2_cap:"Cicatrice de greffe FUT", vid_3_cap:"Effet rasé après greffe", vid_pause:"Mettre la vidéo en pause", vid_play:"Lancer la vidéo",
     svc_1_title:"Effet Rasé / Shaved Look", svc_1_desc:"Recréation complète d'un look rasé naturel. Idéal pour les hommes souffrant de calvitie avancée. Nous reproduisons fidèlement l'apparence de follicules pileux pour un résultat bluffant.",
     svc_2_title:"Densification Capillaire", svc_2_desc:"Ajout de densité visuelle dans les zones clairsemées. Parfait pour les stades précoces à intermédiaires de perte de cheveux.",
     svc_3_title:"Restauration de Cicatrices", svc_3_desc:"Restauration des cicatrices de greffe FUE/FUT ou d'autres interventions. La micropigmentation permet de rendre les cicatrices quasi invisibles en reproduisant la texture capillaire environnante.",
@@ -148,6 +149,7 @@ const translations = {
     about_name:"ScalpCare SMP", about_role:"Profesional certificado — París & Barcelona",
 
     svc_label:"Servicios", svc_title:`<span class="title-bold">Soluciones a medida</span>`, svc_subtitle:"Descubra nuestras prestaciones adaptadas a cada situación.",
+    vid_label:"Resultados en vídeo", vid_1_cap:"Antes / Después", vid_2_cap:"Cicatriz de injerto FUT", vid_3_cap:"Efecto rapado tras el injerto", vid_pause:"Pausar el vídeo", vid_play:"Reproducir el vídeo",
     svc_1_title:"Efecto Rapado / Shaved Look", svc_1_desc:"Recreación completa de un look rapado natural.",
     svc_2_title:"Densificación Capilar", svc_2_desc:"Adición de densidad visual en zonas despobladas.",
     svc_3_title:"Restauración de Cicatrices", svc_3_desc:"Restauración de cicatrices de trasplante FUE/FUT.",
@@ -264,6 +266,7 @@ const translations = {
     about_name:"Reset SMP", about_role:"Certified practitioner — Paris & Barcelona",
 
     svc_label:"Our Services", svc_title:`<span class="title-bold">Tailored solutions</span>`, svc_subtitle:"Discover our scalp micropigmentation services, adapted to every situation.",
+    vid_label:"Results on video", vid_1_cap:"Before / After", vid_2_cap:"FUT transplant scar", vid_3_cap:"Shaved look after transplant", vid_pause:"Pause the video", vid_play:"Play the video",
     svc_1_title:"Shaved Look", svc_1_desc:"Complete recreation of a natural shaved look. Ideal for men with advanced hair loss. We faithfully reproduce the appearance of hair follicles for a realistic result.",
     svc_2_title:"Hair Density Treatment", svc_2_desc:"Adds visual density to thinning areas. Perfect for early to intermediate stages of hair loss.",
     svc_3_title:"Scar Camouflage", svc_3_desc:"Camouflage of FUE/FUT transplant scars or other surgical scars. Micropigmentation makes scars almost invisible by recreating the surrounding hair texture.",
